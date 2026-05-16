@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Analysis Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<button onclick="toggleMode()" id="themeBtn">
+    Toggle Mode
+</button>
+
+<div class="container">
+
+    <h1>Resume Analysis Result</h1>
+
+    <h2>ATS Score: {{ score }}%</h2>
+
+    <h2>Detected Skills</h2>
+
+    {% for skill in skills %}
+
+    <p>{{ skill }}</p>
+
+    <div class="progress-bar">
+
+        <div class="progress" style="width: 80%;">
+
+            80%
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <h2>Suggestions</h2>
+
+    <ul>
+
+        {% for suggestion in suggestions %}
+
+        <li>{{ suggestion }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+    <br>
+
+    <a href="/download-report">
+
+        <button>Download PDF Report</button>
+
+    </a>
+
+    <h2>Skills Chart</h2>
+
+    <canvas id="skillsChart"></canvas>
+
+</div>
+
+<script>
+
+const skills = JSON.parse('{{ skills | tojson | safe }}');
+
+const chartData = [];
+
+for(let i = 0; i < skills.length; i++){
+    chartData.push(20);
+}
+
+const ctx = document.getElementById('skillsChart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: skills,
+        datasets: [{
+            data: chartData
+        }]
+    }
+});
+
+function toggleMode(){
+
+    document.body.classList.toggle("light-mode");
+
+}
+
+</script>
+
+</body>
+</html>
